@@ -196,7 +196,7 @@ video.cam{width:100%;border-radius:14px;background:#000;max-height:420px}
   <details><summary>माझी PDF फाईल सुरक्षित आहे का?</summary><p>हो. सर्व टूल्स तुझ्या ब्राउझरमध्येच चालतात (pdf-lib आणि PDF.js वापरून). फाईल आमच्या सर्व्हरवर कधीच जात नाही, त्यामुळे बँक स्टेटमेंट, आधार, मार्कशीटसारख्या खाजगी फाईल्सही सुरक्षित राहतात.</p></details>
   <details><summary>खरंच फ्री आहे का? काही लपलेला खर्च?</summary><p>हो, १००% फ्री. साइन-अप नाही, दिवसाला लिमिट नाही, डाउनलोडवर वॉटरमार्क नाही. कारण सगळं काम तुझ्याच डिव्हाइसवर होतं — आम्हाला सर्व्हरचा खर्चच येत नाही.</p></details>
   <details><summary>PDF to Word का नाही?</summary><p>PDF to Word / Excel सारखी रूपांतरं ब्राउझरमध्ये दर्जेदार होत नाहीत — त्यासाठी महागडे सर्व्हर लागतात. म्हणून या साइटवर फक्त तीच टूल्स आहेत जी फ्रीमध्ये खरंच चांगली चालतात.</p></details>
-  <details><summary>मोबाईलवर चालेल का?</summary><p>हो. ही साइट मोबाईल, टॅब आणि कॉम्प्युटर — तिन्हीवर चालते. PDF Scanner टूलसाठी कॅमेराची परवानगी लागेल.</p></details>
+  <details><summary>मोबाईलवर चालेल का?</summary><p>हो. ही साइट मोबाईल, टॅब आणि कॉम्प्युटर — तिन्हीवर चालते. PDF Scanner मध्ये कॅमेरा नसेल तर गॅलरीतून फोटोही निवडता येतात.</p></details>
 </section>
 
 <footer>
@@ -252,7 +252,7 @@ const TOOLS = [
   {id:'reader', name:'PDF Reader', desc:'PDF ब्राउझरमध्येच उघडून वाचा', cat:'view', color:'#0891B2', icon:'eye', accept:'.pdf'},
   {id:'sign', name:'Sign PDF', desc:'तुझी सही काढा आणि PDF वर लावा', cat:'view', color:'#DB2777', icon:'sign', accept:'.pdf'},
   {id:'share', name:'Share PDF', desc:'PDF WhatsApp / इतर अ‍ॅपवर शेअर करा', cat:'view', color:'#0891B2', icon:'share', accept:'.pdf'},
-  {id:'scanner', name:'PDF Scanner', desc:'कॅमेराने फोटो काढा आणि PDF बनवा', cat:'view', color:'#1D4ED8', icon:'cam', accept:''},
+  {id:'scanner', name:'PDF Scanner', desc:'कॅमेराने किंवा गॅलरीतून फोटो घेऊन PDF बनवा', cat:'view', color:'#1D4ED8', icon:'cam', accept:''},
 ];
 const CATS = [
   {id:'all', label:'सर्व टूल्स'},
@@ -554,10 +554,12 @@ let camStream=null, scanImages=[];
 function stopCam(){ if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } }
 function uiScanner(){
   scanImages=[];
-  wsBody.innerHTML = `<video class="cam" id="camVideo" autoplay playsinline></video><div class="btn-row"><button class="btn btn-dark" id="startCam">📷 कॅमेरा सुरू करा</button><button class="btn btn-red" id="snapBtn" disabled>📸 फोटो काढा</button></div><div class="thumbrow" id="scanThumbs"></div><div class="btn-row"><button class="btn btn-red" id="scanPdf" disabled>📄 स्कॅन केलेला PDF बनवा</button></div><p class="note">किंवा गॅलरीतले फोटो वापरायचे असतील तर "JPG to PDF" टूल वापरा.</p>`;
+  wsBody.innerHTML = `<video class="cam" id="camVideo" autoplay playsinline></video><input type="file" id="scanGallery" accept="image/*" multiple hidden><div class="btn-row"><button class="btn btn-dark" id="startCam">📷 कॅमेरा सुरू करा</button><button class="btn btn-red" id="snapBtn" disabled>📸 फोटो काढा</button><button class="btn btn-ghost" id="galleryBtn">🖼️ गॅलरीतून फोटो निवडा</button></div><div class="thumbrow" id="scanThumbs"></div><div class="btn-row"><button class="btn btn-red" id="scanPdf" disabled>📄 स्कॅन केलेला PDF बनवा</button></div><p class="note">कॅमेरा नसेल किंवा परवानगी मिळत नसेल तर गॅलरीतून फोटो निवडा — तेच फोटो PDF होतील.</p>`;
   const video=document.getElementById('camVideo');
   document.getElementById('startCam').onclick=async()=>{ try{ camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); video.srcObject=camStream; document.getElementById('snapBtn').disabled=false; setStatus('✅ कॅमेरा सुरू. कागद चौकटीत धरा आणि फोटो काढा.','ok'); }catch(e){ setStatus('❌ कॅमेरा उघडता आला नाही. परवानगी द्या, किंवा JPG to PDF टूल वापरा.','err'); } };
   document.getElementById('snapBtn').onclick=()=>{ const cv=document.createElement('canvas'); cv.width=video.videoWidth; cv.height=video.videoHeight; cv.getContext('2d').drawImage(video,0,0); cv.toBlob(b=>{ scanImages.push(b); renderScanThumbs(); },'image/jpeg',.92); };
+  document.getElementById('galleryBtn').onclick=()=>document.getElementById('scanGallery').click();
+  document.getElementById('scanGallery').onchange=async(e)=>{ const fs=[...e.target.files].filter(f=>f.type.startsWith('image/')); if(!fs.length){ setStatus('❌ फोटो निवडला गेला नाही — फक्त JPG / PNG फोटो निवडा.','err'); return; } for(const f of fs){ const url=URL.createObjectURL(f); const im=await new Promise((res,rej)=>{const im2=new Image(); im2.onload=()=>res(im2); im2.onerror=rej; im2.src=url;}); const cv2=document.createElement('canvas'); cv2.width=im.naturalWidth; cv2.height=im.naturalHeight; cv2.getContext('2d').drawImage(im,0,0); URL.revokeObjectURL(url); const jpg=await new Promise(r=>cv2.toBlob(r,'image/jpeg',.92)); if(jpg) scanImages.push(jpg); } renderScanThumbs(); e.target.value=''; };
   function renderScanThumbs(){ const el=document.getElementById('scanThumbs'); el.innerHTML=''; scanImages.forEach((b,i)=>{ const im=document.createElement('img'); im.src=URL.createObjectURL(b); im.title='पान '+(i+1); el.appendChild(im); }); document.getElementById('scanPdf').disabled=!scanImages.length; setStatus('📸 '+scanImages.length+' फोटो घेतले.','info'); }
   document.getElementById('scanPdf').onclick=async()=>{ try{ const out=await PDFDocument.create(); for(const b of scanImages){ const emb=await out.embedJpg(await b.arrayBuffer()); const pg=out.addPage([595,842]); const s=Math.min(595/emb.width,842/emb.height); const w=emb.width*s,h=emb.height*s; pg.drawImage(emb,{x:(595-w)/2,y:(842-h)/2,width:w,height:h}); } stopCam(); resultBtn(new Blob([await out.save()],{type:'application/pdf'}),'scanned.pdf'); setStatus('✅ स्कॅन PDF तयार आहे — '+scanImages.length+' पाने.','ok'); }catch(e){ setStatus('❌ चूक झाली: '+e.message,'err'); } };
 }
