@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://karansukate35-cloud.github.io/Free-pdf-tool/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/merge-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/split-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/rotate-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/delete-pdf-pages.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/extract-pdf-pages.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/organize-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/jpg-to-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/pdf-to-jpg.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/pdf-to-png.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/txt-to-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/csv-to-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/html-to-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/compress-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/watermark-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/number-pdf-pages.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/crop-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/redact-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/annotate-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/pdf-reader.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/sign-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/share-pdf.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://karansukate35-cloud.github.io/Free-pdf-tool/pdf-scanner.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
