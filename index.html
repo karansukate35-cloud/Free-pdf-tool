@@ -342,7 +342,7 @@ function showFileList(extra){
 async function loadPdfFromFile(file){
   if(!libsReady()) throw new Error('PDF लायब्ररी लोड झाली नाही — इंटरनेट तपासून पेज रिफ्रेश करा.');
   pdfBytes = await file.arrayBuffer();
-  pdfJsDoc = await pdfjsLib.getDocument({data: pdfBytes.slice(0)}).promise;
+  pdfJsDoc = await pdfjsLib.getDocument({data: pdfBytes.slice(0), isEvalSupported: false}) /* CVE-2024-4367 mitigation */.promise;
   return pdfJsDoc.numPages;
 }
 async function renderPageThumbs(container, selectable){
